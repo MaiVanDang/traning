@@ -14,5 +14,10 @@ public class UserEntity {
     private String name;
     private String email;
 
+    public UserEntity(String name, String mail) {
+        this.name = name;
+        this.email = mail;
+    }
+
     // Constructor, Getter, Setter
 }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:spanth="http://www.w3.org/1999/XSL/Transform">
+<head>
+    <meta charset="UTF-8">
+    <title>Thymeleaf Pages</title>
+</head>
+<body>
+    <p>Message: <strong th:text="${mgs}"></strong></p>
+    <h2>User Information:</h2>
+    <p>Name: <span th:text="${user.name}"></span></p>
+    <p>Email: <span th:text="${user.email}"></span></p>
+    <p>Capitalized Name: <span
+            th:text="${user.getName().toUpperCase()}"></span></p>
+    <p th:utext="${userInput}">Safe escaed</p>
+    <input type="text" name="keyword" th:value="${searchKeyword}" />
+    <select name="account">
+        <option th:each="acc : ${accounts}" th:value="${acc.id}" th:text="${acc.owner}">
+            Select an account
+        </option>
+    </select>
+    <a th:attr="href=${userProfileUrl}">My profile</a>
+    <img th:attr="src=${avatarImage}, alt='avatar'" />
+    <button type="button" th:attr="data-user-id=${user.id}">Save</button>
+    <div class="notification"th:classappend="${isUrgent} ? 'urgent-message' : 'normal-message'">
+        This is a notification.</div>
+    <img th:src="@{img/avatar.jpg}" alt='Mai Văn Đăng'/> <!-- 3.	Create Dynamic Links (URLs) with @{...} -->
+    <!--  Passing Path Variables-->
+    <a th:href="@{/products/view/{id}(id=${productId})}">Product details</a>
+<!--    Useful properties of iterStat-->
+    <ul>
+        <li th:each="item, status : ${users}">
+            <span th:text="${status.count}">No.</span>.
+            <span th:text="${item}">Content</span>
+            (<span th:text="${status.index}">Index</span>)
+            <span th:if="${status.odd}" style="color: blue;"> [Odd]</span>
+            <span th:if="${status.last}" style="font-weight: bold;"> -- End --</span>
+        </li>
+    </ul>
+</body>
+</html>

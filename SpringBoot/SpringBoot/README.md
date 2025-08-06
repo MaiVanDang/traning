@@ -1,101 +1,205 @@
-# 💼 Spring Transaction Management - Demo Project
+# 🌿 Thymeleaf Demo with Spring Boot
 
-Dự án này minh họa các khái niệm và tính năng quan trọng của **Spring Transaction Management** bằng các ví dụ thực tế. Mỗi chương tương ứng với một chủ đề cụ thể kèm theo đoạn mã và giải thích hành vi của transaction trong Spring Framework.
+> Một project demo toàn diện về việc tích hợp Thymeleaf với Spring Boot, tập trung vào form handling, validation và template reusability.
 
----
-
-## 📘 Phần 1 – Giới thiệu Transaction Management
-
-- Cấu hình transaction đơn giản bằng `@Transactional` ở class.
-- Hành vi mặc định: nếu có `RuntimeException`, toàn bộ transaction sẽ rollback.
-- Transaction sẽ **bắt đầu từ class gọi đầu tiên có @Transactional**.
-
-📂 `chapter1/ClassLevelTransactionDemo.java`
+[![Java](https://img.shields.io/badge/Java-17+-orange.svg)](https://openjdk.org/projects/jdk/17/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.x-blue.svg)](https://www.thymeleaf.org/)
 
 ---
 
-## 📘 Phần 2 – @Transactional ở method-level
+## ✨ Tổng quan
 
-- Khai báo `@Transactional` trực tiếp tại **method** thay vì class.
-- Cho phép **tùy biến rollback** bằng thuộc tính `rollbackFor`, `noRollbackFor`.
-- Hành vi có thể khác nhau giữa các method cùng class.
+Dự án này minh họa cách sử dụng Thymeleaf template engine với Spring Boot để xây dựng các tính năng web cơ bản:
 
-📂 `chapter2/MethodLevelTransactionDemo.java`
-
----
-
-## 📘 Phần 3 – rollbackOn và noRollbackFor
-
-- Dùng `rollbackFor = Exception.class` để chỉ rõ khi nào nên rollback.
-- Dùng `noRollbackFor = RuntimeException.class` để bỏ qua rollback.
-
-🧪 So sánh:
-| API             | Ngoại lệ        | Có rollback không?     |
-|------------------|------------------|-------------------------|
-| `/class-level`   | RuntimeException | ✅ rollback             |
-| `/method-level`  | Exception        | ✅ rollback nhờ `rollbackFor` |
-
-📂 `chapter3/RollbackForDemo.java`
+- 📝 **Form binding** - Liên kết dữ liệu 2 chiều với DTO
+- ✅ **Server-side validation** - Xác thực dữ liệu backend
+- 🚨 **Error handling** - Hiển thị thông báo lỗi người dùng
+- 🧩 **Template fragments** - Tái sử dụng HTML layout
+- 🎨 **CSS styling** - Giao diện đơn giản nhưng đẹp mắt
 
 ---
 
-## 📘 Phần 4 – Checked vs Unchecked Exception
+## 🚀 Hướng dẫn cài đặt
 
-- **Checked Exception** (extends `Exception`): không rollback mặc định.
-- **Unchecked Exception** (extends `RuntimeException`): rollback mặc định.
-- Có thể tùy chỉnh rollback bằng thuộc tính `rollbackFor`, `noRollbackFor`.
+### Yêu cầu hệ thống
+```
+☕ Java 17 trở lên
+📦 Maven 3.8+
+🖥️ IDE (IntelliJ IDEA, VSCode, Eclipse)
+```
 
-📂 `chapter4/CheckedVsUncheckedDemo.java`
+### Các bước chạy project
 
----
+1. **Clone hoặc tải project về máy**
+   ```bash
+   git clone <repository-url>
+   cd thymeleaf-demo
+   ```
 
-## 📘 Phần 5 – Transaction Propagation
+2. **Build project với Maven**
+   ```bash
+   ./mvnw clean install
+   ```
 
-- Mức độ lan truyền transaction giữa các service khác nhau.
-- Propagation mặc định là `REQUIRED`: inner method tham gia transaction cha.
-- Dùng `REQUIRES_NEW`: inner sẽ dùng transaction riêng biệt → tách biệt rollback.
+3. **Chạy ứng dụng**
+   ```bash
+   ./mvnw spring-boot:run
+   ```
 
-📂 `chapter5/PropagationDemo.java`
+   *Hoặc chạy trực tiếp file `ThymeleafDemoApplication.java` từ IDE*
 
----
-
-## 📘 Phần 6 – Transaction Isolation
-
-- Mức độ **cô lập** giữa các transaction cùng lúc.
-- Các mức:
-   - `READ_UNCOMMITTED`: cho phép dirty read
-   - `READ_COMMITTED`: không dirty read
-   - `REPEATABLE_READ`: dữ liệu không thay đổi giữa 2 lần đọc
-   - `SERIALIZABLE`: ngăn cả phantom read
-
-📂 `chapter6/IsolationDemo.java`
-
-🔬 Hành vi test bằng cách delay 10 giây giữa 2 lần `SELECT`.
-
----
-
-## 🛠 Công nghệ sử dụng
-
-- Java 17+
-- Spring Framework (Core, Tx)
-- Spring Context + AOP
-- JPA + H2 Database (In-memory)
-- Maven hoặc Gradle
+4. **Truy cập ứng dụng**
+   ```
+   🌐 http://localhost:8080/register
+   ```
 
 ---
 
-## 🚀 Chạy thử
+## 🏗️ Cấu trúc project
 
-```bash
-# Nếu dùng Spring Boot:
-./mvnw spring-boot:run
+```
+com.practice/
+├── 🎮 controller/
+│   └── UserController.java          # REST Controller xử lý form
+├── 📊 dto/
+│   └── UserDTO.java                 # Data Transfer Object + Validation
+├── 🚀 ThymeleafDemoApplication.java # Main application class
+├── 📄 templates/
+│   ├── register.html                # Form đăng ký
+│   ├── success.html                 # Trang thành công
+│   └── fragments/
+│       └── layout.html              # Layout chung
+├── 🎨 static/css/
+│   └── style.css                    # CSS styling
+├── ⚙️ application.properties        # Cấu hình ứng dụng
+├── 📋 pom.xml                       # Maven dependencies
+└── 📖 README.md                     # Tài liệu này
+```
 
-# Hoặc dùng context truyền thống:
-MainApp.java khởi tạo ApplicationContext và gọi các service test.
-📚 Tài liệu tham khảo
-Spring Transaction Docs
+---
 
-Baeldung – Spring Transactions
+## 🛠️ Tính năng chi tiết
 
-🧠 Tổng kết
-Spring Transaction không chỉ là @Transactional — hiểu rõ các mức rollback, propagation, isolation sẽ giúp bạn kiểm soát tốt hơn hành vi dữ liệu trong môi trường đa luồng và phân tán.
+| 🔧 Tính năng | 💻 Công nghệ | 📝 Mô tả |
+|-------------|-------------|----------|
+| **Form Binding** | `th:object`, `th:field`, `@ModelAttribute` | Liên kết form HTML với Java objects |
+| **Backend Validation** | `@Valid`, `BindingResult`, Jakarta Validation | Xác thực dữ liệu phía server |
+| **Error Display** | `th:errors`, `th:if`, `#fields.hasErrors()` | Hiển thị lỗi validation cho user |
+| **Template Fragments** | `th:fragment`, `th:insert`, `th:replace` | Tái sử dụng layout, tránh code duplicate |
+| **Dynamic URLs** | `@{...}`, path variables, query params | Tạo URLs động và type-safe |
+| **Responsive UI** | CSS3, `th:errorclass` | Giao diện thân thiện, responsive |
+
+---
+
+## 📱 Demo screenshots
+
+### Form đăng ký
+```
+┌─────────────────────────────────┐
+│  📝 User Registration Form      │
+├─────────────────────────────────┤
+│  Name: [________________]       │
+│  Email: [_______________]       │
+│  Age: [___]                     │
+│                                 │
+│  [ Submit ] [ Reset ]           │
+└─────────────────────────────────┘
+```
+
+### Hiển thị lỗi validation
+```
+┌─────────────────────────────────┐
+│  📝 User Registration Form      │
+├─────────────────────────────────┤
+│  Name: [________________]       │
+│  ⚠️  Name is required           │
+│                                 │
+│  Email: [invalid-email____]     │
+│  ⚠️  Please enter valid email   │
+│                                 │
+│  Age: [-5__]                    │
+│  ⚠️  Age must be between 1-120  │
+└─────────────────────────────────┘
+```
+
+---
+
+## 🔍 Code examples
+
+### Controller handling
+```java
+@PostMapping("/register")
+public String registerUser(@Valid @ModelAttribute UserDTO user, 
+                          BindingResult result, Model model) {
+    if (result.hasErrors()) {
+        return "register";
+    }
+    // Process successful registration
+    return "redirect:/success";
+}
+```
+
+### Thymeleaf template
+```html
+<form th:object="${user}" method="post">
+    <input type="text" th:field="*{name}" 
+           th:errorclass="error" />
+    <span th:if="${#fields.hasErrors('name')}" 
+          th:errors="*{name}" class="error-message"></span>
+</form>
+```
+
+---
+
+## 🎯 Điểm mạnh của Thymeleaf
+
+- ✅ **Natural templating** - HTML templates có thể mở trực tiếp trên browser
+- ✅ **Strong Spring integration** - Tích hợp mượt mà với Spring ecosystem
+- ✅ **Server-side rendering** - SEO friendly, fast initial load
+- ✅ **Type-safe** - Compile-time checking cho expressions
+- ✅ **Extensible** - Custom dialects và processors
+
+---
+
+## 🔗 Tài liệu tham khao
+
+- 📚 [Thymeleaf Documentation](https://www.thymeleaf.org/documentation.html)
+- 📚 [Spring Boot Thymeleaf Guide](https://spring.io/guides/gs/serving-web-content/)
+- 📚 [Jakarta Validation Specification](https://jakarta.ee/specifications/validation/)
+
+---
+
+## 🤝 Đóng góp
+
+Dự án mở cho mọi đóng góp! Nếu bạn có ý tưởng cải tiến:
+
+1. 🍴 Fork repository
+2. 🌿 Tạo feature branch (`git checkout -b feature/amazing-feature`)
+3. 💾 Commit changes (`git commit -m 'Add amazing feature'`)
+4. 📤 Push to branch (`git push origin feature/amazing-feature`)
+5. 🔄 Tạo Pull Request
+
+---
+
+## 📜 License
+
+Dự án sử dụng MIT License. Xem file `LICENSE` để biết thêm chi tiết.
+
+---
+
+## 👨‍💻 Tác giả
+
+**Spring Boot Learning Project** - 2025
+
+💌 Liên hệ: [dangmaivan24@example.com](mailto:your-email@example.com)
+
+---
+
+<div align="center">
+
+**⭐ Nếu project hữu ích, hãy cho một star! ⭐**
+
+Made with ❤️ and ☕ in Vietnam 🇻🇳
+
+</div>
